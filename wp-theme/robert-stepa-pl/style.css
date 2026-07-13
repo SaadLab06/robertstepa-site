@@ -1,0 +1,16 @@
+/*
+Theme Name: Robert Stepa PL
+Theme URI: https://robertstepa.pl
+Description: Polska wersja witryny Robert Stepa — tłumacz i doradca biznesowy polsko-francuski. Lekki, semantyczny kod zoptymalizowany pod SEO i Core Web Vitals. Wersja siostrzana motywu robert-stepa (FR).
+Author: Agence
+Version: 1.7.5
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: robert-stepa
+*/
+
+/* Les styles réels du site sont chargés depuis assets/css/styles.css via functions.php.
+   Ce fichier ne contient que l'en-tête de thème requis par WordPress. */

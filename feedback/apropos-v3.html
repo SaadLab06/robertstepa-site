@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos — proposition v3 (dots centrés, sans flèches)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#122E52; --red:#DC143C; --red-soft:#FCE9ED;
+    --ink:#122E52; --muted:#5A6478; --faint:#8B93A5;
+    --bg:#F9F7F2; --card:#FFFFFF; --line:#E4E2D9;
+    --radius-lg:16px; --shadow-sm:0 1px 2px rgba(20,34,71,.05);
+    --font-sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --font-serif:"Source Serif 4",Georgia,serif;
+    --container:1320px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-sans);color:var(--ink);background:var(--card);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .container{width:100%;max-width:var(--container);margin:0 auto;padding:0 20px}
+  .flag{background:var(--navy);color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.04em}
+  .flag span{opacity:.7;font-weight:400}
+
+  .section{padding:56px 0;background:var(--bg)}
+  @media(min-width:720px){.section{padding:76px 0}}
+
+  .about-title{font-size:clamp(23px,2.2vw,29px);letter-spacing:-.02em;line-height:1.15;font-weight:700}
+  .check-list{list-style:none;display:grid;gap:13px;margin-top:18px}
+  .check-list li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;font-weight:500}
+  .check-list svg{flex:none;color:var(--navy);margin-top:3px}
+  .quote{
+    border-left:3px solid var(--red);padding-left:20px;
+    font-family:var(--font-serif);font-style:italic;
+    font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--ink);text-wrap:pretty;
+  }
+
+  /* 3 colonnes sur 1 ligne */
+  .about-grid{display:grid;gap:30px;align-items:start}
+  .about-grid > *{min-width:0}
+  .quote,.rotator-slide p,.check-list li{overflow-wrap:break-word}
+  @media(min-width:760px){
+    .about-grid{grid-template-columns:minmax(0,0.95fr) minmax(0,1.2fr) minmax(0,1fr);gap:52px}
+    .rotator{min-height:188px}   /* réserve la hauteur : évite que les colonnes sautent à chaque slide */
+  }
+
+  /* rotateur (colonne 3) */
+  .rotator{padding-left:22px;border-left:3px solid var(--navy)}
+  .rotator-slide{display:none}
+  .rotator-slide.active{display:block;animation:rs-fade .45s ease}
+  .rotator-slide h3{font-size:clamp(19px,1.8vw,22px);letter-spacing:-.015em;margin-bottom:10px;color:var(--navy)}
+  .rotator-slide p{color:#3C4458;font-size:15px;text-wrap:pretty}
+  @keyframes rs-fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  /* dots centrés sous les 3 colonnes */
+  .rotator-dots{display:flex;gap:9px;justify-content:center;margin-top:34px}
+  .rotator-dots button{width:9px;height:9px;padding:0;border:none;border-radius:999px;background:var(--line);cursor:pointer;transition:width .2s ease,background .2s ease}
+  .rotator-dots button.active{width:26px;background:var(--red)}
+</style>
+</head>
+<body>
+
+<div class="flag">DESIGN 2 — v3 <span>(3 colonnes · dots centrés sous la section · sans flèches)</span></div>
+
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <h3 class="about-title">Bien plus qu'un interprète</h3>
+        <ul class="check-list">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Comprendre les enjeux et le contexte local</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Éviter les malentendus coûteux</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Décider sur la base d'informations fiables</li>
+        </ul>
+      </div>
+
+      <blockquote class="quote">«&nbsp;Être interprète, ce n'est pas uniquement traduire les mots. C'est saisir les enjeux et les sous-entendus, éviter les malentendus et disposer de toutes les informations contextuelles pour prendre les meilleures décisions.&nbsp;»</blockquote>
+
+      <div class="rotator">
+        <div class="rotator-slide active">
+          <h3>Sourcing industriel en Pologne</h3>
+          <p>Trouver un fournisseur ou un sous-traitant polonais, c'est une chose. Trouver le bon, l'interlocuteur fiable, capable, durable, c'est une autre affaire. J'identifie, qualifie et approche les partenaires industriels qui correspondent réellement à vos objectifs.</p>
+        </div>
+        <div class="rotator-slide">
+          <h3>Interprète B2B français-polonais</h3>
+          <p>Lors d'un salon, d'une négociation, d'un congrès ou d'un rendez-vous commercial, chaque rencontre est importante et chaque mot compte. J'interviens comme interprète d'affaires et relais culturel&nbsp;: communiquez avec précision, lisez les sous-entendus, ne passez à côté d'aucune opportunité.</p>
+        </div>
+        <div class="rotator-slide">
+          <h3>Achat et transaction franco-polonaise</h3>
+          <p>Camion, engin de chantier, matériel agricole, équipement industriel… Une transaction comporte des risques réels&nbsp;: vendeur non vérifié, document mal interprété, conditions mal comprises. J'interviens avant, pendant et après pour sécuriser chaque étape.</p>
+        </div>
+        <div class="rotator-slide">
+          <h3>Recherches de partenaires et audit d'usines</h3>
+          <p>Avant de s'engager avec un partenaire polonais, encore faut-il savoir ce qu'il y a vraiment derrière la présentation commerciale. Je vous aide à trouver les bons partenaires et vous accompagne sur site pour vérifier les capacités réelles.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rotator-dots">
+      <button type="button" class="active" data-go="0" aria-label="Texte 1 sur 4"></button>
+      <button type="button" data-go="1" aria-label="Texte 2 sur 4"></button>
+      <button type="button" data-go="2" aria-label="Texte 3 sur 4"></button>
+      <button type="button" data-go="3" aria-label="Texte 4 sur 4"></button>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var slides=[].slice.call(document.querySelectorAll('.rotator-slide'));
+    var dots=[].slice.call(document.querySelectorAll('.rotator-dots button'));
+    var i=0,timer;
+    function go(n){
+      i=(n+slides.length)%slides.length;
+      slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+      dots.forEach(function(d,k){d.classList.toggle('active',k===i)});
+    }
+    function reset(){clearInterval(timer);timer=setInterval(function(){go(i+1)},6000)}
+    dots.forEach(function(d){d.addEventListener('click',function(){go(parseInt(d.dataset.go,10));reset()})});
+    reset();
+  })();
+</script>
+</body>
+</html>

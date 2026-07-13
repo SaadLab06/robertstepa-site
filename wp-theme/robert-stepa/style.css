@@ -1,0 +1,16 @@
+/*
+Theme Name: Robert Stepa
+Theme URI: https://robertstepa.fr
+Description: Thème vitrine sur mesure pour Robert Stepa — interprète et accompagnateur d'affaires franco-polonais. Markup léger et sémantique, optimisé SEO et Core Web Vitals. Édité par l'agence (pas d'éditeur de pages).
+Author: Agence
+Version: 1.7.9
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: robert-stepa
+*/
+
+/* Les styles réels du site sont chargés depuis assets/css/styles.css via functions.php.
+   Ce fichier ne contient que l'en-tête de thème requis par WordPress. */

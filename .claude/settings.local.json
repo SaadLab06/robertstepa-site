@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\\(Get-Content \"E:\\\\saad\\\\robert\\\\Robert\\\\Accueil-print.html\"\\)[294..330])",
+      "Read(//e/saad/robert/Robert/**)",
+      "Bash(sed -i 's/#14305C/#122E52/g; s/#C3122F/#DC143C/g' Accueil.html Accueil-print.html recherche-partenaires.html salons-professionnels.html transactions-franco-polonaises.html transport-logistique.html visites-usines.html styles.css)",
+      "Bash(sed -i 's/rgba\\(20, 34, 71/rgba\\(18, 46, 82/g; s/#9D0E25/#B01030/g' styles.css)",
+      "PowerShell(node E:\\\\saad\\\\robert\\\\wp-theme\\\\build-theme.mjs)",
+      "Bash(python -c \"import zipfile,re,html; d=zipfile.ZipFile\\('Title et m\u00e9ta - robertstepa.docx'\\).read\\('word/document.xml'\\).decode\\('utf-8'\\); t=re.sub\\(r'</w:p>','\\\\n',d\\); t=re.sub\\(r'<[^>]+>','',t\\); print\\(html.unescape\\(t\\)\\)\")",
+      "Bash(where pdftoppm *)",
+      "Bash(python --version)",
+      "Bash(rtk diff *)"
+    ]
+  },
+  "env": {
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:8787"
+  }
+}

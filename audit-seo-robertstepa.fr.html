@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit SEO — robertstepa.fr</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212b; --border:#2a2f3a;
+    --ink:#e7eaf0; --mut:#9aa3b2; --acc:#4f8cff; --acc2:#7aa2ff;
+    --red:#ff5c5c; --org:#ff9f43; --yel:#ffd24a; --grn:#46d28a; --grn2:#2bb673;
+    --chipbg:#222734;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px 90px}
+  header.hero{
+    background:linear-gradient(135deg,#16203a 0%,#101522 60%);
+    border-bottom:1px solid var(--border);padding:54px 0 40px;margin-bottom:34px;
+  }
+  header.hero .wrap{padding-bottom:0}
+  .eyebrow{color:var(--acc2);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin:0 0 10px}
+  h1{font-size:38px;line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  h1 .dom{color:var(--acc)}
+  .meta{color:var(--mut);font-size:14.5px;margin:0;max-width:760px}
+  .meta b{color:var(--ink)}
+
+  .scoreband{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px}
+  .donut{--p:62;--c:var(--org);
+    width:128px;height:128px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--c) calc(var(--p)*1%),#262b36 0);
+    display:grid;place-items:center;position:relative}
+  .donut::before{content:"";position:absolute;inset:11px;background:var(--panel);border-radius:50%}
+  .donut .val{position:relative;text-align:center}
+  .donut .val b{display:block;font-size:30px;font-weight:800;line-height:1}
+  .donut .val span{color:var(--mut);font-size:12px}
+  .scoreintro{flex:1;min-width:260px;color:var(--mut);font-size:15px}
+  .scoreintro b{color:var(--ink)}
+
+  h2{font-size:25px;margin:46px 0 16px;padding-top:10px;font-weight:750;letter-spacing:-.01em;border-top:1px solid var(--border)}
+  h2:first-of-type{border-top:none}
+  h3{font-size:18.5px;margin:30px 0 10px;font-weight:700}
+  h4{font-size:15px;margin:18px 0 8px;color:var(--acc2);text-transform:uppercase;letter-spacing:.05em}
+  p{margin:0 0 14px}
+  a{color:var(--acc2)}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin:5px 0}
+  strong{color:#fff}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14px;background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--panel2);color:var(--ink);font-weight:650;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:12.5px}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 8px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 15px}
+  .card .lab{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .card .num{font-size:24px;font-weight:800}
+  .card .bar{height:6px;border-radius:4px;background:#262b36;margin-top:9px;overflow:hidden}
+  .card .bar i{display:block;height:100%;border-radius:4px}
+
+  .sev{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.03em;vertical-align:middle}
+  .sev.c{background:rgba(255,92,92,.16);color:#ff8585;border:1px solid rgba(255,92,92,.35)}
+  .sev.i{background:rgba(255,159,67,.15);color:#ffb267;border:1px solid rgba(255,159,67,.32)}
+  .sev.m{background:rgba(255,210,74,.13);color:#ffd97a;border:1px solid rgba(255,210,74,.3)}
+  .sev.ok{background:rgba(70,210,138,.14);color:#5fe0a0;border:1px solid rgba(70,210,138,.3)}
+
+  pre{background:#0b0d12;border:1px solid var(--border);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.55;margin:0 0 18px}
+  code{font-family:"SF Mono", "JetBrains Mono",Consolas,Menlo,monospace;background:var(--chipbg);padding:1.5px 6px;border-radius:5px;font-size:13px;color:#cfe0ff}
+  pre code{background:none;padding:0;color:#d6deea}
+
+  .issue{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+  .issue.crit{border-left-color:var(--red)}
+  .issue.imp{border-left-color:var(--org)}
+  .issue.min{border-left-color:var(--yel)}
+  .issue h3{margin-top:0}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#0b0d12;border-radius:6px;padding:2px 7px;margin-right:8px}
+  .tag.crit{background:var(--red)} .tag.imp{background:var(--org)} .tag.min{background:var(--yel)}
+
+  .callout{background:linear-gradient(135deg,#1a2336,#141a27);border:1px solid #2c3a57;border-radius:12px;padding:16px 18px;margin:18px 0;color:#cdd8ee}
+  .callout b{color:#fff}
+  .good{color:var(--grn)} .bad{color:var(--red)} .warn{color:var(--org)}
+
+  .toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:0 0 26px;columns:2;column-gap:30px}
+  .toc a{display:block;color:var(--mut);text-decoration:none;padding:3px 0;font-size:14.5px;break-inside:avoid}
+  .toc a:hover{color:var(--acc2)}
+  .toc a b{color:var(--ink)}
+
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--border);color:var(--mut);font-size:13.5px}
+  @media(max-width:680px){.toc{columns:1}h1{font-size:30px}}
+  @media print{body{background:#fff;color:#111}header.hero{background:#f4f6fb}.issue,.card,table,pre,.callout,.toc{background:#fff;border-color:#ddd}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Audit SEO technique &amp; contenu — exhaustif</p>
+    <h1>Audit SEO — <span class="dom">robertstepa.fr</span></h1>
+    <p class="meta">
+      <b>Date :</b> 13 juin 2026 &nbsp;·&nbsp; <b>Pages crawlées :</b> 10 / 10 (site complet) &nbsp;·&nbsp;
+      <b>Stack :</b> WordPress + thème custom <code>robert-stepa</code> + Yoast SEO (actif) + hébergement LWS &nbsp;·&nbsp;
+      <b>Langue :</b> mono-FR (aucun hreflang, cible bilingue fr/pl)
+    </p>
+
+    <div class="scoreband">
+      <div class="donut" style="--p:62;--c:var(--org)">
+        <div class="val"><b>62</b><span>/ 100</span></div>
+      </div>
+      <div class="scoreintro">
+        <b>Constat central :</b> le site est techniquement sain et bien rédigé, mais <b>deux sources SEO se superposent</b>
+        (le thème custom génère ses propres balises <code>&lt;head&gt;</code> <em>et</em> Yoast est actif) et les
+        <b>réglages WordPress de base n'ont jamais été configurés</b> (titre du site resté « Mon site »).
+        Ces deux causes expliquent ~70 % des problèmes ci-dessous.
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <a href="#scores"><b>1.</b> Score par catégorie</a>
+    <a href="#resume"><b>2.</b> Résumé exécutif</a>
+    <a href="#prio"><b>3.</b> Problèmes par priorité</a>
+    <a href="#detail"><b>4.</b> Détail par problème</a>
+    <a href="#quick"><b>5.</b> Quick wins (&lt; 30 min)</a>
+    <a href="#schema"><b>6.</b> Schema JSON-LD à implémenter</a>
+    <a href="#kw"><b>7.</b> Opportunités mots-clés &amp; contenu</a>
+    <a href="#plan"><b>8.</b> Plan d'action 30 jours</a>
+    <a href="#annexe"><b>9.</b> Annexe — données brutes</a>
+  </nav>
+
+  <!-- 1 -->
+  <h2 id="scores">1. Score global par catégorie</h2>
+  <table>
+    <thead><tr><th>Catégorie</th><th>Score</th><th>Justification</th></tr></thead>
+    <tbody>
+      <tr><td><b>Technique</b></td><td>14/20</td><td>Rapide (TTFB 0,33–0,58 s), gzip, HTTPS + redirections www→non-www OK, 404 OK. Mais <span class="bad">duplication systématique des balises <code>&lt;head&gt;</code></span>, 0 en-tête de sécurité, pages WP par défaut indexables.</td></tr>
+      <tr><td><b>On-Page</b></td><td>11/20</td><td>H1 corrects et uniques, descriptions services bien rédigées. Mais <span class="bad">5 titles finissent par « Mon site »</span>, entité HTML non décodée, pages démo/archives indexées.</td></tr>
+      <tr><td><b>Contenu</b></td><td>14/20</td><td>Pages services solides (515–649 mots), bon maillage. Mais article démo « Bonjour tout le monde » (18 mots) en ligne, catégorie « Non classé » vide.</td></tr>
+      <tr><td><b>Schema</b></td><td>9/20</td><td>Schema riche. Mais <span class="bad">2 graphes JSON-LD conflictuels par page</span>, WebSite <code>@id</code> dupliqué (« Mon site » vs « Robert Stepa »), breadcrumb en anglais, entité <code>&amp;rsquo;</code>, homepage typée <code>CollectionPage</code>.</td></tr>
+      <tr><td><b>Maillage</b></td><td>9/10</td><td><span class="good">Excellent</span> : chaque page service lie vers les 5 autres + ancre #contact.</td></tr>
+      <tr><td><b>E-E-A-T</b></td><td>5/10</td><td>Auteur = « admin » (schema <code>Person</code> + archive <code>/author/admin/</code>), aucune bio, aucune mention d'expertise dans le balisage.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 2 -->
+  <h2 id="resume">2. Résumé exécutif</h2>
+  <ol>
+    <li><strong>« Mon site » partout</strong> — Le titre WordPress n'a jamais été changé. 5 <code>&lt;title&gt;</code> finissent par « - Mon site », le schema dit <code>"name":"Mon site"</code> / <code>"description":"Mon site WordPress"</code>, et <code>og:site_name</code> affiche « Mon site » sur les pages internes.</li>
+    <li><strong>Double balisage <code>&lt;head&gt;</code> (thème + Yoast)</strong> — Sur chaque page : 2 meta description, 2 canonical, 2 og:title, 2 og:description, 2 og:site_name (dont une « Mon site » et une « Robert Stepa » contradictoires) et 2 graphes JSON-LD.</li>
+    <li><strong>Contenu WordPress par défaut indexable</strong> — L'article démo, la catégorie « Non classé » et l'archive <code>/author/admin/</code> sont dans le sitemap et indexables.</li>
+    <li><strong>0 en-tête de sécurité</strong> — Aucun HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy ni CSP.</li>
+    <li><strong>E-E-A-T faible + entités HTML non décodées</strong> — Auteur « admin », et l'apostrophe mal encodée (<code>&amp;#039;</code> dans un title, <code>&amp;rsquo;</code> dans le schema).</li>
+  </ol>
+
+  <!-- 3 -->
+  <h2 id="prio">3. Problèmes par priorité</h2>
+
+  <h3><span class="sev c">🔴 Critique</span> &nbsp;à corriger immédiatement</h3>
+  <table>
+    <thead><tr><th>#</th><th>Problème</th><th>Pages affectées (URLs exactes)</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td>C1</td><td>Titre du site = « Mon site » (réglage WP par défaut)</td><td><code>/salons-professionnels/</code>, <code>/visites-usines/</code>, <code>/recherche-partenaires/</code>, <code>/transport-logistique/</code>, <code>/transactions-franco-polonaises/</code>, <code>/2025/09/05/bonjour-tout-le-monde/</code>, <code>/author/admin/</code></td><td>Marque cassée dans les SERP et le partage social</td></tr>
+      <tr><td>C2</td><td>Double balisage <code>&lt;head&gt;</code> thème + Yoast</td><td><b>Toutes</b></td><td>Signaux contradictoires envoyés à Google</td></tr>
+      <tr><td>C3</td><td>Schema WebSite conflictuel : même <code>@id</code>, noms différents</td><td><b>Toutes</b></td><td>Confusion entité / Knowledge Graph</td></tr>
+      <tr><td>C4</td><td>Pages WP par défaut indexables (démo, « Non classé », <code>/author/admin/</code>)</td><td><code>/2025/09/05/bonjour-tout-le-monde/</code>, <code>/category/non-classe/</code>, <code>/author/admin/</code></td><td>Dilution qualité, contenu thin indexé</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="sev i">🟠 Important</span> &nbsp;sous 2 semaines</h3>
+  <table>
+    <thead><tr><th>#</th><th>Problème</th><th>Pages</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td>I1</td><td>Entité HTML non décodée dans le <code>&lt;title&gt;</code></td><td><code>/visites-usines/</code> (<code>&amp;#039;</code>)</td><td>Title moche dans les SERP</td></tr>
+      <tr><td>I2</td><td>Entité <code>&amp;rsquo;</code> non décodée dans le schema</td><td><code>/visites-usines/</code></td><td>Rich result dégradé</td></tr>
+      <tr><td>I3</td><td>Breadcrumb Yoast en anglais (« Home ») + sans <code>item</code></td><td><b>Toutes</b> (graphe Yoast)</td><td>Fil d'Ariane incohérent</td></tr>
+      <tr><td>I4</td><td>E-E-A-T : auteur « admin », aucune bio/expertise</td><td><code>/author/admin/</code>, schema global</td><td>Signal d'autorité faible</td></tr>
+      <tr><td>I5</td><td>0 en-tête de sécurité (HSTS, CSP…)</td><td>Toutes</td><td>Sécurité + signal qualité</td></tr>
+      <tr><td>I6</td><td>Titles services non optimisés mots-clés</td><td>Les 5 pages services</td><td>CTR / pertinence</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="sev m">🟡 Mineur</span> &nbsp;à planifier</h3>
+  <table>
+    <thead><tr><th>#</th><th>Problème</th><th>Pages</th><th>Impact</th></tr></thead>
+    <tbody>
+      <tr><td>M1</td><td>Homepage typée <code>CollectionPage</code> au lieu de <code>WebPage</code></td><td><code>/</code></td><td>Mauvais type d'entité</td></tr>
+      <tr><td>M2</td><td>Meta description Yoast trop courte (56 car.)</td><td><code>/</code></td><td>Doublon court inutile</td></tr>
+      <tr><td>M3</td><td><code>Vary: User-Agent</code> réduit l'efficacité du cache CDN</td><td>Toutes</td><td>Performance marginale</td></tr>
+      <tr><td>M4</td><td>Aucune version polonaise / hreflang (cible bilingue)</td><td>Tout le site</td><td>Opportunité marché PL non captée</td></tr>
+      <tr><td>M5</td><td>Pas de <code>telephone</code>/<code>address</code>/<code>priceRange</code> dans le schema</td><td>Schema global</td><td>Rich result local incomplet</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 4 -->
+  <h2 id="detail">4. Détail par problème (avec exemples concrets)</h2>
+
+  <div class="issue crit">
+    <h3><span class="tag crit">C1</span>Titre du site resté « Mon site »</h3>
+    <p><b>Texte exact relevé dans les <code>&lt;title&gt;</code> :</b></p>
+    <pre><code>/salons-professionnels/            → &lt;title&gt;Salons professionnels - Mon site&lt;/title&gt;
+/visites-usines/                   → &lt;title&gt;Visites d&amp;#039;usines et audits - Mon site&lt;/title&gt;
+/recherche-partenaires/            → &lt;title&gt;Recherche de partenaires - Mon site&lt;/title&gt;
+/transport-logistique/             → &lt;title&gt;Transport et logistique - Mon site&lt;/title&gt;
+/transactions-franco-polonaises/   → &lt;title&gt;Transactions franco-polonaises - Mon site&lt;/title&gt;
+/author/admin/                     → &lt;title&gt;admin, Author at Mon site&lt;/title&gt;</code></pre>
+    <p>Et dans le schema (page salons) : <code>"name":"Mon site"</code>, <code>"description":"Mon site WordPress"</code>, <code>og:site_name = "Mon site"</code>.</p>
+    <p><b>Impact :</b> la marque affichée dans Google et lors des partages sociaux est « Mon site ». Perte de confiance et de CTR.</p>
+    <p class="good"><b>Solution (1 réglage corrige 7 pages) :</b> <code>Réglages → Général</code> → Titre du site = <b>Robert Stepa</b>, Slogan = <b>Interprète et accompagnateur d'affaires franco-polonais</b>.</p>
+  </div>
+
+  <div class="issue crit">
+    <h3><span class="tag crit">C2</span>Double balisage <code>&lt;head&gt;</code> (thème custom + Yoast)</h3>
+    <p><b>Homepage — 2 meta description coexistent :</b></p>
+    <pre><code>&lt;meta name="description" content="Interprète et accompagnateur d'affaires franco-polonais : salons, visites d'usines, recherche de partenaires, transport et transactions France–Pologne."&gt;
+&lt;meta name="description" content="Interprète et accompagnateur d'affaires franco-polonais"&gt;</code></pre>
+    <p><b>2 canonical :</b></p>
+    <pre><code>&lt;link rel="canonical" href="https://robertstepa.fr/"&gt;
+&lt;link rel="canonical" href="https://robertstepa.fr/" /&gt;</code></pre>
+    <p><b>2 og:title + 2 og:site_name contradictoires :</b></p>
+    <pre><code>&lt;meta property="og:title" content="Robert Stepa — Interprète d'affaires français-polonais"&gt;
+&lt;meta property="og:title" content="Robert Stepa"&gt;
+&lt;meta property="og:site_name" content="Robert Stepa"&gt;   &lt;!-- thème --&gt;
+&lt;meta property="og:site_name" content="Mon site"&gt;       &lt;!-- Yoast, pages internes --&gt;</code></pre>
+    <p><b>Impact :</b> Google voit deux descriptions/canonical/OG par page et choisit lui-même → perte de contrôle, OG social aléatoire.</p>
+    <p class="good"><b>Solution (recommandée) :</b> garder Yoast comme source unique et <b>retirer du thème</b> les balises SEO qu'il génère (dans <code>header.php</code> / <code>functions.php</code> du thème <code>robert-stepa</code> : <code>meta description</code>, <code>canonical</code>, <code>og:*</code>, bloc JSON-LD custom), puis configurer Yoast proprement.</p>
+  </div>
+
+  <div class="issue crit">
+    <h3><span class="tag crit">C3</span>Schema WebSite conflictuel + 2 graphes JSON-LD</h3>
+    <p><b>Page <code>/salons-professionnels/</code> contient DEUX <code>@graph</code> :</b></p>
+    <pre><code>// Graphe Yoast
+{"@type":"WebSite","@id":"https://robertstepa.fr/#website","name":"Mon site","description":"Mon site WordPress", ...}
+
+// Graphe thème
+{"@type":"WebSite","@id":"https://robertstepa.fr/#website","name":"Robert Stepa", ...}</code></pre>
+    <p>→ <b>Même <code>@id</code> (<code>#website</code>), deux <code>name</code> contradictoires.</b> Erreur de cohérence d'entité directe.</p>
+    <p class="good"><b>Solution :</b> résolu par C2 (une seule source JSON-LD) + C1 (nom corrigé). Valider ensuite sur validator.schema.org et le test des résultats enrichis Google.</p>
+  </div>
+
+  <div class="issue crit">
+    <h3><span class="tag crit">C4</span>Pages WordPress par défaut indexables</h3>
+    <p><b>Ces 3 URLs renvoient HTTP 200, sont dans le sitemap et balisées :</b></p>
+    <ul>
+      <li><code>/2025/09/05/bonjour-tout-le-monde/</code> → article démo. Schema : <code>"headline":"Bonjour tout le monde !","wordCount":18,"author":{"name":"admin"}</code></li>
+      <li><code>/category/non-classe/</code> → <code>&lt;title&gt;Non classé Archives - Robert Stepa&lt;/title&gt;</code>, aucune meta description</li>
+      <li><code>/author/admin/</code> → <code>&lt;title&gt;admin, Author at Mon site&lt;/title&gt;</code>, schema <code>ProfilePage</code> + <code>Person "name":"admin"</code></li>
+    </ul>
+    <p class="good"><b>Solution :</b> (1) supprimer l'article démo ; (2) noindex/renommer « Non classé » ; (3) Yoast → désactiver les archives d'auteur ; (4) renommer l'utilisateur « admin » → « Robert Stepa ».</p>
+  </div>
+
+  <div class="issue imp">
+    <h3><span class="tag imp">I1 / I2</span>Entités HTML non décodées</h3>
+    <p><b>I1 — Title de <code>/visites-usines/</code> :</b> texte exact <code>Visites d&amp;#039;usines et audits - Mon site</code> → devrait être <code>Visites d'usines et audits - Robert Stepa</code>.</p>
+    <p><b>I2 — Schema de <code>/visites-usines/</code> :</b></p>
+    <pre><code>"name":"Visites d&amp;rsquo;usines et audits"
+{"@type":"ListItem","position":2,"name":"Visites d&amp;rsquo;usines et audits"}</code></pre>
+    <p>→ devrait être <code>"name":"Visites d'usines et audits"</code> (vraie apostrophe).</p>
+    <p class="good"><b>Solution :</b> ré-éditer le titre de la page en tapant une vraie apostrophe <code>'</code>, sans entité.</p>
+  </div>
+
+  <div class="issue imp">
+    <h3><span class="tag imp">I3</span>Breadcrumb Yoast en anglais + sans <code>item</code></h3>
+    <pre><code>{"@type":"BreadcrumbList", "itemListElement":[
+   {"@type":"ListItem","position":1,"name":"Home","item":"https://robertstepa.fr/"},
+   {"@type":"ListItem","position":2,"name":"Salons professionnels"}   // pas de "item"
+]}</code></pre>
+    <p>Le graphe du thème est correct (« Accueil », avec <code>item</code>). On a donc deux breadcrumbs concurrents dont un en anglais et incomplet.</p>
+    <p class="good"><b>Solution :</b> résolu par C2. Si on garde Yoast : vérifier la langue FR et le label racine « Accueil ».</p>
+  </div>
+
+  <div class="issue imp">
+    <h3><span class="tag imp">I4</span>E-E-A-T</h3>
+    <ul>
+      <li>Schema <code>Person</code> global : <code>"name":"admin"</code>.</li>
+      <li>Pas de page « À propos » profonde indexable (seulement l'ancre <code>/#a-propos</code>).</li>
+      <li>Aucune mention structurée de l'expérience, des langues maternelles, des références clients dans le balisage.</li>
+    </ul>
+    <p class="good"><b>Solution :</b> nom d'affichage → « Robert Stepa » ; enrichir <code>Person</code>/<code>ProfessionalService</code> (<code>jobTitle</code>, <code>knowsLanguage:["fr","pl"]</code>, parcours) ; créer une page « À propos » indexable.</p>
+  </div>
+
+  <div class="issue imp">
+    <h3><span class="tag imp">I5</span>En-têtes de sécurité absents</h3>
+    <p><code>curl -I</code> ne renvoie aucun de : HSTS, X-Content-Type-Options, X-Frame-Options, CSP, Referrer-Policy, Permissions-Policy. Point positif : <code>Server</code> et <code>X-Powered-By</code> ne sont pas exposés.</p>
+    <pre><code>&lt;IfModule mod_headers.c&gt;
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+&lt;/IfModule&gt;</code></pre>
+  </div>
+
+  <div class="issue imp">
+    <h3><span class="tag imp">I6</span>Titles services non optimisés mots-clés</h3>
+    <p>Les H1 sont excellents mais les <code>&lt;title&gt;</code> ne reprennent ni « interprète » ni « Pologne ».</p>
+    <table>
+      <thead><tr><th>Page</th><th>Title proposé (≤ 60 car.)</th></tr></thead>
+      <tbody>
+        <tr><td><code>/salons-professionnels/</code></td><td>Interprète salons professionnels en Pologne | Robert Stepa</td></tr>
+        <tr><td><code>/visites-usines/</code></td><td>Interprète visites d'usines &amp; audits en Pologne | R. Stepa</td></tr>
+        <tr><td><code>/recherche-partenaires/</code></td><td>Recherche de partenaires &amp; sourcing Pologne | Robert Stepa</td></tr>
+        <tr><td><code>/transport-logistique/</code></td><td>Interprète transport-logistique franco-polonais | R. Stepa</td></tr>
+        <tr><td><code>/transactions-franco-polonaises/</code></td><td>Transactions franco-polonaises sécurisées | Robert Stepa</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="issue min">
+    <h3><span class="tag min">M1–M5</span>Problèmes mineurs</h3>
+    <ul>
+      <li><b>M1</b> — Homepage typée <code>CollectionPage</code> (Yoast) au lieu de <code>WebPage</code>.</li>
+      <li><b>M2</b> — Meta description Yoast trop courte sur la home (56 car.) → supprimée via C2.</li>
+      <li><b>M3</b> — <code>Vary: User-Agent,Accept-Encoding</code> fragmente le cache CDN ; garder <code>Accept-Encoding</code> seul si pas de version mobile séparée.</li>
+      <li><b>M4</b> — Cible bilingue (<code>availableLanguage:["fr","pl"]</code>) mais aucune version polonaise. Opportunité : <code>/pl/</code> + hreflang.</li>
+      <li><b>M5</b> — Schema <code>ProfessionalService</code> incomplet : manque <code>telephone</code> (le <code>+33 6 52 66 22 16</code> est pourtant sur le site), <code>address</code>, <code>priceRange</code>.</li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <h2 id="quick">5. Quick wins (&lt; 30 min chacun)</h2>
+  <ol>
+    <li><b>Changer le titre du site</b> (corrige 7 pages) — Titre = <code>Robert Stepa</code>, Slogan = interprète… ⏱️ 2 min</li>
+    <li><b>Supprimer l'article démo</b> « Bonjour tout le monde ! ». ⏱️ 1 min</li>
+    <li><b>Renommer l'utilisateur « admin »</b> → « Robert Stepa ». ⏱️ 2 min</li>
+    <li><b>Désactiver les archives d'auteur dans Yoast</b> (noindex + hors sitemap). ⏱️ 2 min</li>
+    <li><b>Corriger l'apostrophe</b> du title « Visites d'usines ». ⏱️ 2 min</li>
+    <li><b>Passer « Non classé » en noindex</b>. ⏱️ 2 min</li>
+    <li><b>Ajouter les en-têtes de sécurité</b> dans <code>.htaccess</code>. ⏱️ 10 min</li>
+  </ol>
+  <div class="callout">Le seul point qui demande un développeur : <b>C2 (déduplication thème/Yoast)</b> — édition de <code>header.php</code> / <code>functions.php</code> du thème.</div>
+
+  <!-- 6 -->
+  <h2 id="schema">6. Schema JSON-LD à implémenter</h2>
+  <p>Après avoir retiré le JSON-LD en double (C2), enrichir le <code>ProfessionalService</code> (une seule fois, sur la home) :</p>
+  <pre><code>{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://robertstepa.fr/#business",
+  "name": "Robert Stepa — Interprète et accompagnateur d'affaires franco-polonais",
+  "url": "https://robertstepa.fr/",
+  "image": "https://robertstepa.fr/wp-content/themes/robert-stepa/assets/images/icon-512.png",
+  "description": "Interprète et accompagnateur d'affaires franco-polonais : salons, visites d'usines, recherche de partenaires, transport et transactions France–Pologne.",
+  "email": "contact@robertstepa.fr",
+  "telephone": "+33652662216",
+  "priceRange": "€€",
+  "areaServed": [
+    { "@type": "Country", "name": "France" },
+    { "@type": "Country", "name": "Pologne" }
+  ],
+  "availableLanguage": ["fr", "pl"],
+  "founder": {
+    "@type": "Person",
+    "name": "Robert Stepa",
+    "jobTitle": "Interprète et accompagnateur d'affaires franco-polonais",
+    "knowsLanguage": ["fr", "pl"]
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/robert-stepa",
+    "https://www.youtube.com/@robertstepa",
+    "https://www.instagram.com/robertstepa",
+    "https://www.facebook.com/robertstepa"
+  ]
+}</code></pre>
+  <p>Chaque page service conserve un <code>Service</code> propre (déjà présent) + <b>un seul</b> <code>BreadcrumbList</code> en français :</p>
+  <pre><code>{
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://robertstepa.fr/" },
+    { "@type": "ListItem", "position": 2, "name": "Salons professionnels", "item": "https://robertstepa.fr/salons-professionnels/" }
+  ]
+}</code></pre>
+
+  <!-- 7 -->
+  <h2 id="kw">7. Opportunités mots-clés &amp; contenu</h2>
+  <h3>20 mots-clés prioritaires</h3>
+  <table>
+    <thead><tr><th>#</th><th>Mot-clé</th><th>Intention</th><th>Volume</th><th>Page actuelle</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>interprète français polonais</td><td>transactionnelle</td><td>élevé</td><td><code>/</code></td><td>optimiser title/H1</td></tr>
+      <tr><td>2</td><td>interprète d'affaires pologne</td><td>transactionnelle</td><td>moyen</td><td>/salons-professionnels/</td><td>optimiser</td></tr>
+      <tr><td>3</td><td>traducteur franco-polonais</td><td>transactionnelle</td><td>élevé</td><td><code>/</code></td><td>optimiser</td></tr>
+      <tr><td>4</td><td>accompagnement salon pologne</td><td>transactionnelle</td><td>faible</td><td>/salons-professionnels/</td><td>enrichir</td></tr>
+      <tr><td>5</td><td>interprète salon professionnel</td><td>transactionnelle</td><td>moyen</td><td>/salons-professionnels/</td><td>optimiser title</td></tr>
+      <tr><td>6</td><td>audit usine pologne</td><td>transactionnelle</td><td>faible</td><td>/visites-usines/</td><td>enrichir</td></tr>
+      <tr><td>7</td><td>visite usine fournisseur pologne</td><td>transactionnelle</td><td>faible</td><td>/visites-usines/</td><td>optimiser</td></tr>
+      <tr><td>8</td><td>sourcing pologne</td><td>comparatif</td><td>moyen</td><td>/recherche-partenaires/</td><td>enrichir</td></tr>
+      <tr><td>9</td><td>trouver fournisseur polonais</td><td>transactionnelle</td><td>moyen</td><td>/recherche-partenaires/</td><td>optimiser</td></tr>
+      <tr><td>10</td><td>sous-traitant industriel pologne</td><td>transactionnelle</td><td>faible</td><td>/recherche-partenaires/</td><td>enrichir</td></tr>
+      <tr><td>11</td><td>transport france pologne</td><td>transactionnelle</td><td>élevé</td><td>/transport-logistique/</td><td>optimiser</td></tr>
+      <tr><td>12</td><td>interprète logistique</td><td>informationnelle</td><td>faible</td><td>/transport-logistique/</td><td>enrichir</td></tr>
+      <tr><td>13</td><td>acheter matériel en pologne</td><td>transactionnelle</td><td>moyen</td><td>/transactions-franco-polonaises/</td><td>enrichir</td></tr>
+      <tr><td>14</td><td>transaction sécurisée pologne</td><td>transactionnelle</td><td>faible</td><td>/transactions-franco-polonaises/</td><td>optimiser</td></tr>
+      <tr><td>15</td><td>vérifier entreprise polonaise</td><td>informationnelle</td><td>moyen</td><td class="bad">aucune</td><td><b>créer article</b></td></tr>
+      <tr><td>16</td><td>acheter remorque en pologne</td><td>transactionnelle</td><td>moyen</td><td class="bad">aucune</td><td><b>créer page</b></td></tr>
+      <tr><td>17</td><td>importer de pologne</td><td>informationnelle</td><td>élevé</td><td class="bad">aucune</td><td><b>créer guide</b></td></tr>
+      <tr><td>18</td><td>KRS vérification société pologne</td><td>informationnelle</td><td>faible</td><td class="bad">aucune</td><td><b>créer article</b></td></tr>
+      <tr><td>19</td><td>interprète assermenté polonais</td><td>transactionnelle</td><td>moyen</td><td class="bad">aucune</td><td>évaluer</td></tr>
+      <tr><td>20</td><td>faire affaire en pologne</td><td>informationnelle</td><td>moyen</td><td class="bad">aucune</td><td><b>créer guide pilier</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3>10 articles de blog à créer</h3>
+  <ol>
+    <li><b>Comment vérifier une entreprise polonaise avant d'acheter (KRS, NIP, REGON)</b> — guide pratique</li>
+    <li><b>Acheter une remorque / du matériel en Pologne : le guide complet</b> — guide transactionnel</li>
+    <li><b>Importer de Pologne vers la France : démarches, transport, TVA</b> — guide pilier</li>
+    <li><b>Salon professionnel en Pologne : préparer ses rendez-vous B2B</b> — howto</li>
+    <li><b>Audit d'usine en Pologne : check-list pour sécuriser un fournisseur</b> — check-list</li>
+    <li><b>Interprète vs traducteur automatique pour négocier en Pologne</b> — comparatif</li>
+    <li><b>Les pièges culturels d'une négociation franco-polonaise</b> — E-E-A-T</li>
+    <li><b>Transport France–Pologne : délais, coûts et bonnes pratiques</b> — guide</li>
+    <li><b>Trouver un sous-traitant industriel fiable en Pologne</b> — guide</li>
+    <li><b>Transaction franco-polonaise : sécuriser le paiement et le contrat</b> — guide</li>
+  </ol>
+
+  <h3>FAQ à ajouter (par page, à baliser en <code>FAQPage</code>)</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Questions exactes</th></tr></thead>
+    <tbody>
+      <tr><td>/salons-professionnels/</td><td>Quels salons couvrez-vous en Pologne ? · Intervenez-vous en préparation ou seulement le jour J ? · Parlez-vous polonais couramment ?</td></tr>
+      <tr><td>/visites-usines/</td><td>Pouvez-vous faire un audit technique en plus de la traduction ? · Couvrez-vous toute la Pologne ?</td></tr>
+      <tr><td>/recherche-partenaires/</td><td>Comment vérifiez-vous la fiabilité d'un partenaire polonais ? · Quel délai pour identifier un fournisseur ?</td></tr>
+      <tr><td>/transport-logistique/</td><td>Intervenez-vous en cas de litige avec un transporteur polonais ?</td></tr>
+      <tr><td>/transactions-franco-polonaises/</td><td>Pouvez-vous sécuriser le paiement ? · Rédigez-vous les contrats ?</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 8 -->
+  <h2 id="plan">8. Plan d'action 30 jours</h2>
+  <h4>Semaine 1 — Fondations (quick wins)</h4>
+  <ul>
+    <li><b>J1 :</b> Titre du site → « Robert Stepa » + slogan (C1) ; renommer « admin » (C4) ; supprimer l'article démo (C4)</li>
+    <li><b>J2 :</b> Yoast : désactiver archives d'auteur, « Non classé » en noindex (C4) ; corriger l'apostrophe du title visites (I1/I2)</li>
+    <li><b>J3 :</b> En-têtes de sécurité <code>.htaccess</code> (I5) ; vérifier <code>Vary</code> (M3)</li>
+    <li><b>J4–J5 :</b> Réécrire les 5 titles services optimisés (I6)</li>
+  </ul>
+  <h4>Semaine 2 — Déduplication technique (dév)</h4>
+  <ul>
+    <li><b>J8–J10 :</b> Retirer du thème les balises SEO doublonnées → Yoast source unique (C2/C3). Tester : 1 canonical, 1 meta desc, 1 graphe JSON-LD par page</li>
+    <li><b>J11 :</b> Configurer Yoast (titre, sitename, OG, type home = WebPage — M1)</li>
+    <li><b>J12 :</b> Valider sur validator.schema.org + test résultats enrichis Google</li>
+  </ul>
+  <h4>Semaine 3 — Schema &amp; E-E-A-T</h4>
+  <ul>
+    <li><b>J15–J16 :</b> Implémenter le <code>ProfessionalService</code> enrichi (téléphone, founder, knowsLanguage — §6 / M5)</li>
+    <li><b>J17–J19 :</b> Créer une page « À propos / Qui est Robert Stepa » (I4)</li>
+    <li><b>J19 :</b> Ajouter les blocs FAQ + <code>FAQPage</code> sur les 5 pages services</li>
+  </ul>
+  <h4>Semaine 4 — Contenu &amp; acquisition</h4>
+  <ul>
+    <li><b>J22–J26 :</b> Publier les 3 premiers articles piliers (importer de Pologne, vérifier une entreprise polonaise, acheter du matériel)</li>
+    <li><b>J27–J28 :</b> Maillage interne articles ↔ pages services</li>
+    <li><b>J29 :</b> Soumettre le sitemap à Search Console, demander l'indexation</li>
+    <li><b>J30 :</b> Re-crawl de contrôle : 0 doublon de balise, 0 « Mon site », schema valide</li>
+  </ul>
+
+  <!-- 9 -->
+  <h2 id="annexe">9. Annexe — données brutes</h2>
+
+  <h3>robots.txt (intégral)</h3>
+  <pre><code># START YOAST BLOCK
+# ---------------------------
+User-agent: *
+Disallow:
+
+Sitemap: https://robertstepa.fr/sitemap_index.xml
+# ---------------------------
+# END YOAST BLOCK</code></pre>
+  <p class="good">✅ Rien d'important n'est bloqué.</p>
+
+  <h3>Structure du sitemap</h3>
+  <p><code>sitemap_index.xml</code> → <code>post-sitemap.xml</code> (2 URL : home + article démo ⚠️), <code>page-sitemap.xml</code> (7 pages), <code>category-sitemap.xml</code> (1 : non-classe ⚠️), <code>author-sitemap.xml</code> (1 : admin ⚠️).</p>
+
+  <h3>Tests de redirection</h3>
+  <table>
+    <thead><tr><th>URL testée</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><td><code>http://robertstepa.fr/</code></td><td>200 (sert en clair — voir note HSTS)</td></tr>
+      <tr><td><code>https://robertstepa.fr/</code></td><td class="good">200 ✅</td></tr>
+      <tr><td><code>http://www.robertstepa.fr/</code></td><td>301 → http://robertstepa.fr/</td></tr>
+      <tr><td><code>https://www.robertstepa.fr/</code></td><td class="good">301 → https://robertstepa.fr/ ✅</td></tr>
+      <tr><td>URL inexistante</td><td class="good">404 ✅</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Note :</b> <code>http://</code> ne redirige pas vers <code>https://</code> (renvoie 200 en clair) → l'en-tête HSTS (I5) est d'autant plus recommandé ; idéalement forcer aussi une redirection 301 http→https.</div>
+
+  <h3>Performance (TTFB / poids gzip)</h3>
+  <table>
+    <thead><tr><th>Page</th><th>HTTP</th><th>TTFB</th><th>Poids (gzip)</th></tr></thead>
+    <tbody>
+      <tr><td><code>/</code></td><td>200</td><td>0,50 s</td><td>15,6 Ko</td></tr>
+      <tr><td>/salons-professionnels/</td><td>200</td><td>0,42 s</td><td>10,2 Ko</td></tr>
+      <tr><td>/visites-usines/</td><td>200</td><td>0,37 s</td><td>10,1 Ko</td></tr>
+      <tr><td>/recherche-partenaires/</td><td>200</td><td>0,43 s</td><td>10,3 Ko</td></tr>
+      <tr><td>/transport-logistique/</td><td>200</td><td>0,33 s</td><td>10,3 Ko</td></tr>
+      <tr><td>/transactions-franco-polonaises/</td><td>200</td><td>0,58 s</td><td>10,4 Ko</td></tr>
+      <tr><td>/politique-de-confidentialite/</td><td>200</td><td>0,48 s</td><td>10,8 Ko</td></tr>
+      <tr><td>/2025/09/05/bonjour-tout-le-monde/</td><td>200</td><td>0,47 s</td><td>17,7 Ko</td></tr>
+      <tr><td>/category/non-classe/</td><td>200</td><td>0,41 s</td><td>8,6 Ko</td></tr>
+      <tr><td>/author/admin/</td><td>200</td><td>0,46 s</td><td>14,6 Ko</td></tr>
+    </tbody>
+  </table>
+  <p class="good">✅ Toutes les pages &lt; 18 Ko (gzip), TTFB &lt; 0,6 s. HTTP/3 actif. Performance serveur excellente.</p>
+
+  <h3>Résumé on-page par page</h3>
+  <table>
+    <thead><tr><th>Page</th><th>Title (long.)</th><th>Meta desc</th><th>H1</th><th>Robots</th><th>Canonical</th></tr></thead>
+    <tbody>
+      <tr><td>home</td><td>« Robert Stepa - Interprète… » (73)</td><td>158 ✅ + doublon 56</td><td>unique ✅</td><td>absent</td><td class="bad">×2 ⚠️</td></tr>
+      <tr><td>salons</td><td class="bad">« …- Mon site » (32)</td><td>164</td><td>unique ✅</td><td>absent</td><td>×1</td></tr>
+      <tr><td>visites</td><td class="bad">« …d&amp;#039;usines…- Mon site »</td><td>159</td><td>unique ✅</td><td>absent</td><td>×1</td></tr>
+      <tr><td>partenaires</td><td class="bad">« …- Mon site » (35)</td><td>159</td><td>unique ✅</td><td>absent</td><td>×1</td></tr>
+      <tr><td>transport</td><td class="bad">« …- Mon site » (34)</td><td>155</td><td>unique ✅</td><td>absent</td><td>×1</td></tr>
+      <tr><td>transactions</td><td class="bad">« …- Mon site » (41)</td><td>152</td><td>unique ✅</td><td>absent</td><td>×1</td></tr>
+      <tr><td>politique</td><td>(52) ✅</td><td>125</td><td>unique ✅</td><td>absent</td><td>×1</td></tr>
+      <tr><td>post-bonjour</td><td class="bad">« Bonjour…- Mon site »</td><td class="bad">absente</td><td>« Bonjour tout le monde ! »</td><td>absent</td><td>×1</td></tr>
+      <tr><td>cat non-classé</td><td class="bad">« Non classé Archives… »</td><td class="bad">absente</td><td>—</td><td>absent</td><td>×1</td></tr>
+      <tr><td>author/admin</td><td class="bad">« admin, Author at Mon site »</td><td class="bad">absente</td><td>—</td><td>absent</td><td>×1</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Images &amp; liens</h3>
+  <div class="cards">
+    <div class="card"><div class="lab">Images home</div><div class="num">56</div><div class="bar"><i style="width:100%;background:var(--grn)"></i></div></div>
+    <div class="card"><div class="lab">Images sans alt</div><div class="num good">0</div><div class="bar"><i style="width:100%;background:var(--grn)"></i></div></div>
+    <div class="card"><div class="lab">Liens internes (home)</div><div class="num">36</div><div class="bar"><i style="width:80%;background:var(--acc)"></i></div></div>
+    <div class="card"><div class="lab">Liens externes (home)</div><div class="num">10</div><div class="bar"><i style="width:40%;background:var(--acc)"></i></div></div>
+  </div>
+  <ul>
+    <li><b>Images :</b> homepage 56 <code>&lt;img&gt;</code>, <span class="good">0 sans alt</span> (alt = noms d'entreprises, ex. <code>alt="Batimat"</code>). Pages services : visuels en CSS/SVG de fond.</li>
+    <li><b>Liens externes :</b> réseaux sociaux + WhatsApp <code>wa.me/33652662216</code>. Aucun lien d'affiliation, aucun lien cassé détecté.</li>
+    <li><b>Maillage interne :</b> <span class="good">excellent</span> — chaque page service lie vers les 5 autres + ancre <code>#contact</code>.</li>
+  </ul>
+
+  <footer>
+    <p><b>Levier n°1 :</b> corriger « Mon site » (1 réglage = 7 pages) puis dédupliquer le balisage thème/Yoast (C2). Ces deux actions font remonter significativement Technique + On-Page + Schema.</p>
+    <p>Rapport généré le 13 juin 2026 — audit exhaustif des 10 pages de robertstepa.fr · collecte via curl + extraction grep/perl.</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audit SEO — robertstepa.fr — 23 juin 2026</title>
+<style>
+  :root{
+    --bg:#0f1420;--card:#171e2e;--ink:#e8ecf4;--muted:#9aa6bd;--line:#2a3346;
+    --blue:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--violet:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:40px 24px 80px;}
+  header.top{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:32px;}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.5px;}
+  h2{font-size:22px;margin:48px 0 14px;padding-top:18px;border-top:1px solid var(--line);letter-spacing:-.3px;}
+  h3{font-size:17px;margin:26px 0 8px;color:#cdd6ea;}
+  .sub{color:var(--muted);font-size:14px;}
+  a{color:#60a5fa;}
+  .scorebadge{display:inline-flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 26px;margin:18px 0;}
+  .scorebadge .num{font-size:46px;font-weight:800;color:var(--green);line-height:1;}
+  .scorebadge .lbl{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#1d2638;color:#bcc7de;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+  tr:last-child td{border-bottom:none;}
+  .bar{height:8px;border-radius:4px;background:#26304a;overflow:hidden;min-width:90px;}
+  .bar>i{display:block;height:100%;border-radius:4px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.4px;}
+  .crit{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4);}
+  .imp{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.4);}
+  .min{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.4);}
+  .ok{background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.4);}
+  code,pre{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;}
+  code{background:#0c1018;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;color:#e6b8a0;}
+  pre{background:#0c1018;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;color:#cbd5e1;}
+  ul,ol{padding-left:22px;}
+  li{margin:4px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
+  .pill{font-size:11px;padding:2px 8px;border-radius:6px;background:#26304a;color:#9fb0cc;}
+  .done{color:#86efac;} .miss{color:#fca5a5;} .warn{color:#fcd34d;}
+  .lead{color:var(--muted);font-size:15px;}
+  .kpi{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;}
+  .kpi>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px;}
+  .kpi .v{font-size:20px;font-weight:700;}
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;}
+  .checkrow td:first-child{white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Audit SEO — robertstepa.fr</h1>
+  <p class="sub">23 juin 2026 · Périmètre : site complet (8 URLs) · Version FR · Réalisé après déploiement du thème <strong>v1.7.6</strong>, purge du cache LWS et suppression de la page dupliquée.</p>
+  <div class="scorebadge">
+    <span class="num">86</span>
+    <span><span class="lbl">Score global</span><br><span class="sub">/100 — en nette progression</span></span>
+  </div>
+  <p class="lead">Le site est désormais <strong>techniquement solide</strong>. Les 5 points du retour client + la majorité des recommandations de l'audit du matin sont corrigés et vérifiés en ligne. Il reste 1 point critique (données légales à fournir), 3 points serveur/international et quelques optimisations.</p>
+</header>
+
+<!-- ============ SCORE ============ -->
+<h2>1. Score par catégorie</h2>
+<table>
+  <tr><th>Catégorie</th><th>Score</th><th style="width:160px">Niveau</th><th>Commentaire</th></tr>
+  <tr><td>Technique</td><td><strong>82</strong></td><td><div class="bar"><i style="width:82%;background:var(--amber)"></i></div></td><td>HTTPS non forcé, HSTS + en-têtes de sécurité absents. Reste rapide, gzip OK, crawlers non bloqués.</td></tr>
+  <tr><td>On-Page</td><td><strong>93</strong></td><td><div class="bar"><i style="width:93%;background:var(--green)"></i></div></td><td>Titres, métas, canoniques, hreflang : tout en place. Méta accueil 165 car. (limite).</td></tr>
+  <tr><td>Contenu</td><td><strong>72</strong></td><td><div class="bar"><i style="width:72%;background:var(--amber)"></i></div></td><td>Pages services solides. Reste : placeholders légaux, photos en placeholder, pas de blog.</td></tr>
+  <tr><td>Schema</td><td><strong>90</strong></td><td><div class="bar"><i style="width:90%;background:var(--green)"></i></div></td><td>WebPage corrigé sur pages légales. Manque : FAQPage, Person (E-E-A-T).</td></tr>
+  <tr><td>Maillage</td><td><strong>90</strong></td><td><div class="bar"><i style="width:90%;background:var(--green)"></i></div></td><td>Nav + footer + maillage in-text (34-38 liens/page).</td></tr>
+  <tr><td>E-E-A-T / Conformité</td><td><strong>62</strong></td><td><div class="bar"><i style="width:62%;background:var(--red)"></i></div></td><td><strong>Mentions légales incomplètes</strong> (placeholders), auteur « admin », pas de bio/expertise.</td></tr>
+</table>
+
+<!-- ============ RESOLU ============ -->
+<h2>2. Corrigé et vérifié en ligne aujourd'hui <span class="tag ok">RÉSOLU</span></h2>
+<table class="checkrow">
+  <tr><th>Élément</th><th>État live (23/06)</th></tr>
+  <tr><td>Balises <code>&lt;title&gt;</code> (étaient vides sur tout le site)</td><td class="done">✅ Présentes sur les 8 pages</td></tr>
+  <tr><td>3 titres trop longs (&gt; 60 car.)</td><td class="done">✅ Raccourcis : <code>visites</code> 56, <code>recherche</code> 60, <code>transactions</code> 56</td></tr>
+  <tr><td>Méta description accueil (185 car.)</td><td class="done">✅ Ramenée à 165 car.</td></tr>
+  <tr><td>Méta descriptions pages légales</td><td class="done">✅ Présentes (156 / 151 car.)</td></tr>
+  <tr><td>Canoniques</td><td class="done">✅ Sur toutes les pages</td></tr>
+  <tr><td>Hreflang FR/PL/x-default</td><td class="done">✅ Émis sur toutes les pages (côté FR)</td></tr>
+  <tr><td>Schema pages légales <code>Service</code> → <code>WebPage</code></td><td class="done">✅ Corrigé (WebPage + BreadcrumbList)</td></tr>
+  <tr><td>Case de consentement RGPD (formulaire contact)</td><td class="done">✅ Présente + lien vers la politique</td></tr>
+  <tr><td>Page de confidentialité dupliquée (WP par défaut)</td><td class="done">✅ Supprimée — renvoie 404, retirée du sitemap</td></tr>
+  <tr><td>Maillage interne in-text</td><td class="done">✅ En ligne sur les 5 pages services</td></tr>
+  <tr><td>Google Analytics (GA4)</td><td class="done">✅ <code>gtag()</code> se déclenche (Site Kit)</td></tr>
+  <tr><td>Balises <code>alt</code> des images</td><td class="done">✅ 56/56 sur l'accueil, 100 % partout</td></tr>
+  <tr><td>Blocage des crawlers par le pare-feu anti-bot (Anubis)</td><td class="done">✅ Googlebot & Bingbot reçoivent HTTP 200 + contenu</td></tr>
+</table>
+
+<!-- ============ RESUME ============ -->
+<h2>3. Résumé exécutif</h2>
+<ol>
+  <li><strong>Excellent état général.</strong> Toutes les corrections SEO techniques du thème sont en ligne et vérifiées (titres, métas, canoniques, hreflang, schema, maillage, consentement).</li>
+  <li><strong>🔴 Bloquant restant — données légales.</strong> Les mentions légales affichent toujours <code>[SIRET À COMPLÉTER]</code>, <code>[ADRESSE À COMPLÉTER]</code> et l'hébergeur non renseigné. Obligation légale (LCEN). Seul le client peut fournir ces valeurs.</li>
+  <li><strong>🟠 HTTPS non forcé + en-têtes de sécurité absents.</strong> <code>http://robertstepa.fr/</code> répond en 200 (pas de redirection 301 vers HTTPS) ; aucun en-tête HSTS / X-Frame-Options / CSP. Action serveur/hébergeur.</li>
+  <li><strong>🟠 Hreflang non réciproque.</strong> Le côté FR déclare l'alternance FR↔PL, mais <code>robertstepa.pl</code> n'a <em>aucun</em> hreflang en retour. Sans réciprocité, Google ignore l'annotation. Le thème PL doit recevoir le même correctif.</li>
+  <li><strong>🟡 Optimisations restantes.</strong> Photos de service en placeholder, 2 métas un peu courtes, page supprimée en 404 (préférer un 301), absence de blog et signaux E-E-A-T (auteur « admin »).</li>
+</ol>
+
+<!-- ============ PRIORITES ============ -->
+<h2>4. Problèmes restants par priorité</h2>
+<table>
+  <tr><th>#</th><th>Priorité</th><th>Problème</th><th>Pages</th><th>Responsable</th></tr>
+  <tr><td>C1</td><td><span class="tag crit">CRITIQUE</span></td><td>Placeholders légaux non remplis</td><td>/mentions-legales/, /politique-confidentialite/</td><td>Client (données)</td></tr>
+  <tr><td>I1</td><td><span class="tag imp">IMPORTANT</span></td><td>HTTP non forcé en HTTPS + HSTS absent</td><td>tout le site (http://)</td><td>Hébergeur / .htaccess</td></tr>
+  <tr><td>I2</td><td><span class="tag imp">IMPORTANT</span></td><td>Hreflang non réciproque (PL ne renvoie pas vers FR)</td><td>robertstepa.pl (toutes)</td><td>Dev (thème PL)</td></tr>
+  <tr><td>I3</td><td><span class="tag imp">IMPORTANT</span></td><td>En-têtes de sécurité absents (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, CSP, Permissions-Policy)</td><td>tout le site</td><td>Hébergeur / .htaccess</td></tr>
+  <tr><td>I4</td><td><span class="tag imp">IMPORTANT</span></td><td>Ancienne URL dupliquée en 404 (préférer 301)</td><td>/politique-de-confidentialite/</td><td>Hébergeur / plugin redirection</td></tr>
+  <tr><td>M1</td><td><span class="tag min">MINEUR</span></td><td>Photos de service en placeholder (« Photo 1 — … »)</td><td>5 pages services</td><td>Dev + client (photos)</td></tr>
+  <tr><td>M2</td><td><span class="tag min">MINEUR</span></td><td>Méta descriptions courtes (108 / 111 car.)</td><td>/transport-logistique/, /visites-usines/</td><td>Dev</td></tr>
+  <tr><td>M3</td><td><span class="tag min">MINEUR</span></td><td>Méta accueil 165 car. (limite haute)</td><td>/</td><td>Dev</td></tr>
+  <tr><td>M4</td><td><span class="tag min">MINEUR</span></td><td>Auteur « admin », pas de bio / Person schema (E-E-A-T)</td><td>toutes</td><td>Dev + client</td></tr>
+  <tr><td>M5</td><td><span class="tag min">MINEUR</span></td><td>Pas de blog / contenu informationnel</td><td>—</td><td>Client + rédaction</td></tr>
+  <tr><td>M6</td><td><span class="tag min">VEILLE</span></td><td>Pare-feu anti-bot (Anubis) actif — crawlers OK aujourd'hui, à surveiller</td><td>tout le site</td><td>Hébergeur</td></tr>
+</table>
+
+<!-- ============ DETAIL ============ -->
+<h2>5. Détail des problèmes restants</h2>
+
+<div class="card">
+<h3>C1 — Mentions légales incomplètes <span class="tag crit">CRITIQUE</span></h3>
+<p><strong>Constat (texte exact toujours en ligne sur /mentions-legales/) :</strong></p>
+<pre>SIRET : [SIRET À COMPLÉTER]
+Adresse : [ADRESSE À COMPLÉTER]
+Hébergement : [NOM DE L'HÉBERGEUR À COMPLÉTER], [ADRESSE DE L'HÉBERGEUR À COMPLÉTER], [CONTACT HÉBERGEUR À COMPLÉTER]</pre>
+<p>Et sur /politique-confidentialite/ : <code>Dernière mise à jour : [DATE À COMPLÉTER]</code></p>
+<p><strong>Impact :</strong> non-conformité légale (LCEN art. 6 — identité éditeur, SIRET, hébergeur obligatoires), signal de négligence néfaste pour la confiance et l'E-E-A-T.</p>
+<p><strong>Action :</strong> le client fournit SIRET, adresse de l'éditeur, et hébergeur (probablement <strong>LWS</strong> : <em>LWS — 10 rue de Penthièvre, 75008 Paris — lws.fr</em>, à confirmer) + la date de mise à jour. Je les intègre dans <code>Robert/mentions-legales.html</code> / <code>Robert/politique-confidentialite.html</code> et je rebuild.</p>
+</div>
+
+<div class="card">
+<h3>I1 — HTTPS non forcé + HSTS absent <span class="tag imp">IMPORTANT</span></h3>
+<p><strong>Constat (tests de redirection) :</strong></p>
+<pre>http://robertstepa.fr/        -> 200   (devrait être 301 -> https)
+http://www.robertstepa.fr/    -> 301 -> http://robertstepa.fr/   (reste en HTTP)
+https://www.robertstepa.fr/   -> 301 -> https://robertstepa.fr/  ✅</pre>
+<p>En-tête <code>Strict-Transport-Security</code> : <span class="miss">absent</span>.</p>
+<p><strong>Impact :</strong> versions http:// et https:// toutes deux accessibles (duplication potentielle) ; pas de forçage TLS.</p>
+<p><strong>Solution (.htaccess ou option « Forcer HTTPS » de LWS Optimize) :</strong></p>
+<pre>RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# une fois tout en HTTPS validé :
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"</pre>
+</div>
+
+<div class="card">
+<h3>I2 — Hreflang non réciproque <span class="tag imp">IMPORTANT</span></h3>
+<p><strong>Constat :</strong> robertstepa.fr déclare désormais <code>hreflang="fr"</code>, <code>"pl"</code>, <code>"x-default"</code> sur chaque page. Mais <code>https://robertstepa.pl/</code> (HTTP 200, titre « Tłumacz i doradca biznesowy polsko-francuski ») ne renvoie <strong>aucune</strong> balise <code>&lt;link rel="alternate" hreflang&gt;</code>.</p>
+<p><strong>Impact :</strong> Google n'honore les hreflang que s'ils sont <strong>réciproques</strong>. Sans le retour côté PL, l'annotation FR est ignorée.</p>
+<p><strong>Solution :</strong> appliquer le même bloc hreflang au thème <code>robert-stepa-pl</code> (le helper d'URL alternative existe déjà côté PL pour le sélecteur de langue). Je peux le faire sur demande.</p>
+</div>
+
+<div class="card">
+<h3>I3 — En-têtes de sécurité absents <span class="tag imp">IMPORTANT</span></h3>
+<p><strong>Constat (réponse en-têtes, y compris cache MISS) :</strong> absents — <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Content-Security-Policy</code>, <code>Permissions-Policy</code>, <code>Strict-Transport-Security</code>.</p>
+<p><strong>Impact :</strong> hygiène de sécurité ; impact SEO indirect (signaux de qualité/confiance, et certains scanners SEO le pénalisent).</p>
+<p><strong>Solution (.htaccess, au niveau serveur pour survivre au cache) :</strong></p>
+<pre>Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"</pre>
+</div>
+
+<div class="card">
+<h3>I4 — Ancienne URL dupliquée en 404 <span class="tag imp">IMPORTANT</span></h3>
+<p><strong>Constat :</strong> <code>https://robertstepa.fr/politique-de-confidentialite/</code> → <strong>404</strong> (la page a bien été supprimée). Le 404 est acceptable, mais un 301 transmet le signal et évite l'erreur d'exploration le temps que Google désindexe.</p>
+<p><strong>Solution :</strong> redirection 301 <code>/politique-de-confidentialite/</code> → <code>/politique-confidentialite/</code> (plugin Redirection ou LWS).</p>
+</div>
+
+<div class="card">
+<h3>Points mineurs (M1–M6)</h3>
+<ul>
+  <li><strong>M1 — Photos placeholder :</strong> les 5 pages services affichent « Photo 1 — zone industrielle », etc. (1 seule image réelle/page). Remplacer par de vraies photos avec <code>alt</code> descriptif. Source : <code>Robert/*.html</code>.</li>
+  <li><strong>M2 — Métas courtes :</strong> /transport-logistique/ (108 car.) et /visites-usines/ (111 car.) → enrichir vers ~150.</li>
+  <li><strong>M3 — Méta accueil :</strong> 165 car., légèrement au-dessus de l'idéal (~155-160) — troncature possible de quelques mots. Optionnel.</li>
+  <li><strong>M4 — E-E-A-T :</strong> auteur des pages = « admin ». Ajouter un vrai profil (bio Robert Stepa, langues, expérience) + <code>Person</code> schema (voir §7).</li>
+  <li><strong>M5 — Pas de blog :</strong> opportunité de trafic informationnel (voir §8).</li>
+  <li><strong>M6 — Anti-bot (Anubis) :</strong> en-têtes <code>X-Anubis-*</code> détectés (couche anti-scraping). Googlebot & Bingbot passent (200 + contenu) aujourd'hui — <em>surveiller la couverture dans Search Console</em> pour s'assurer qu'aucune page n'est bloquée à terme.</li>
+</ul>
+</div>
+
+<!-- ============ QUICK WINS ============ -->
+<h2>6. Quick wins (&lt; 30 min)</h2>
+<ol>
+  <li><strong>Forcer HTTPS</strong> (option LWS « Forcer HTTPS » ou .htaccess) — 10 min.</li>
+  <li><strong>Ajouter les en-têtes de sécurité</strong> via .htaccess — 10 min.</li>
+  <li><strong>301</strong> de /politique-de-confidentialite/ → /politique-confidentialite/ — 5 min.</li>
+  <li><strong>Transmettre les données légales</strong> (SIRET, adresse, hébergeur, date) — 5 min côté client, je rebuild.</li>
+  <li><strong>Changer l'auteur</strong> des pages de « admin » vers un profil « Robert Stepa » dans WordPress — 5 min.</li>
+</ol>
+
+<!-- ============ SCHEMA ============ -->
+<h2>7. Données structurées à ajouter</h2>
+<h3>FAQPage sur les pages services</h3>
+<pre>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Combien coûte un accompagnement au sourcing en Pologne ?",
+     "acceptedAnswer":{"@type":"Answer","text":"Chaque mission est sur devis selon la durée et le secteur. Réponse sous 24 h."}},
+    {"@type":"Question","name":"Intervenez-vous dans toute la Pologne ?",
+     "acceptedAnswer":{"@type":"Answer","text":"Oui : Varsovie, Poznań, Wrocław, Cracovie, Gdańsk et toutes les régions industrielles."}},
+    {"@type":"Question","name":"Vérifiez-vous la fiabilité des fournisseurs ?",
+     "acceptedAnswer":{"@type":"Answer","text":"Oui : solidité financière, capacités réelles, certifications et réputation avant tout engagement."}}
+  ]
+}</pre>
+<h3>Person (E-E-A-T) — à lier au ProfessionalService</h3>
+<pre>{"@type":"Person","name":"Robert Stepa",
+ "jobTitle":"Interprète et accompagnateur d'affaires franco-polonais",
+ "knowsLanguage":["fr","pl"],
+ "worksFor":{"@id":"https://robertstepa.fr/#business"}}</pre>
+
+<!-- ============ KEYWORDS ============ -->
+<h2>8. Opportunités mots-clés &amp; contenu</h2>
+<h3>20 mots-clés prioritaires</h3>
+<table>
+  <tr><th>#</th><th>Mot-clé</th><th>Intention</th><th>Volume est.</th><th>Page</th><th>Action</th></tr>
+  <tr><td>1</td><td>interprète français polonais</td><td>transactionnel</td><td>élevé</td><td>/</td><td>Optimiser</td></tr>
+  <tr><td>2</td><td>traducteur franco-polonais</td><td>transactionnel</td><td>élevé</td><td>/</td><td>Optimiser</td></tr>
+  <tr><td>3</td><td>sourcing fournisseurs Pologne</td><td>transactionnel</td><td>moyen</td><td>/recherche-partenaires/</td><td>Optimiser</td></tr>
+  <tr><td>4</td><td>trouver un fournisseur en Pologne</td><td>transactionnel</td><td>moyen</td><td>/recherche-partenaires/</td><td>Enrichir + FAQ</td></tr>
+  <tr><td>5</td><td>interprète salon professionnel polonais</td><td>transactionnel</td><td>moyen</td><td>/salons-professionnels/</td><td>Optimiser</td></tr>
+  <tr><td>6</td><td>accompagnement entreprise Pologne</td><td>transactionnel</td><td>moyen</td><td>/</td><td>Enrichir</td></tr>
+  <tr><td>7</td><td>acheter tracteur occasion Pologne</td><td>transactionnel</td><td>moyen</td><td>/transactions-franco-polonaises/</td><td>Article + lien</td></tr>
+  <tr><td>8</td><td>acheter camion Pologne</td><td>transactionnel</td><td>moyen</td><td>/transactions-franco-polonaises/</td><td>Article + lien</td></tr>
+  <tr><td>9</td><td>achat matériel agricole Pologne</td><td>transactionnel</td><td>moyen</td><td>/transactions-franco-polonaises/</td><td>Enrichir</td></tr>
+  <tr><td>10</td><td>audit usine Pologne</td><td>transactionnel</td><td>faible-moyen</td><td>/visites-usines/</td><td>Optimiser</td></tr>
+  <tr><td>11</td><td>visite fournisseur Pologne</td><td>transactionnel</td><td>faible</td><td>/visites-usines/</td><td>Enrichir</td></tr>
+  <tr><td>12</td><td>interprète transport routier Pologne</td><td>transactionnel</td><td>faible</td><td>/transport-logistique/</td><td>Optimiser</td></tr>
+  <tr><td>13</td><td>assistance chauffeur bloqué Pologne</td><td>transactionnel</td><td>faible</td><td>/transport-logistique/</td><td>Article + lien</td></tr>
+  <tr><td>14</td><td>import Pologne France</td><td>informationnel</td><td>moyen</td><td>aucune</td><td>Article</td></tr>
+  <tr><td>15</td><td>faire affaire avec la Pologne</td><td>informationnel</td><td>moyen</td><td>aucune</td><td>Article</td></tr>
+  <tr><td>16</td><td>négocier avec un fournisseur polonais</td><td>informationnel</td><td>faible</td><td>aucune</td><td>Article</td></tr>
+  <tr><td>17</td><td>régions industrielles Pologne</td><td>informationnel</td><td>faible</td><td>aucune</td><td>Article</td></tr>
+  <tr><td>18</td><td>CMR lettre de voiture Pologne</td><td>informationnel</td><td>faible</td><td>aucune</td><td>Article</td></tr>
+  <tr><td>19</td><td>interprète b2b Pologne</td><td>transactionnel</td><td>faible</td><td>/salons-professionnels/</td><td>Enrichir</td></tr>
+  <tr><td>20</td><td>accompagnateur d'affaires Pologne</td><td>transactionnel</td><td>faible</td><td>/</td><td>Enrichir</td></tr>
+</table>
+<p class="sub">Note : si Robert n'est pas traducteur <strong>assermenté</strong>, ne pas cibler « traducteur assermenté polonais » (intention non satisfaite).</p>
+
+<h3>10 articles de blog à créer</h3>
+<table>
+  <tr><th>#</th><th>Titre</th><th>Mot-clé cible</th><th>Type</th></tr>
+  <tr><td>1</td><td>Comment trouver un fournisseur fiable en Pologne (guide 2026)</td><td>trouver fournisseur Pologne</td><td>Guide</td></tr>
+  <tr><td>2</td><td>Acheter un tracteur d'occasion en Pologne : pièges et démarches</td><td>acheter tracteur Pologne</td><td>Guide</td></tr>
+  <tr><td>3</td><td>Importer du matériel industriel de Pologne : douane, TVA, transport</td><td>import Pologne France</td><td>Guide</td></tr>
+  <tr><td>4</td><td>Les régions industrielles de Pologne : où sourcer selon son secteur</td><td>régions industrielles Pologne</td><td>Informationnel</td></tr>
+  <tr><td>5</td><td>Visite d'usine en Pologne : la checklist avant de signer</td><td>visite usine Pologne</td><td>Checklist</td></tr>
+  <tr><td>6</td><td>Contrôle routier en Pologne : que faire si votre camion est bloqué</td><td>camion bloqué Pologne</td><td>Guide</td></tr>
+  <tr><td>7</td><td>CMR et lettre de voiture : les documents de transport PL-FR</td><td>CMR lettre de voiture</td><td>Informationnel</td></tr>
+  <tr><td>8</td><td>Négocier avec un fournisseur polonais : codes culturels</td><td>négocier fournisseur polonais</td><td>Informationnel</td></tr>
+  <tr><td>9</td><td>Acheter un véhicule en Pologne : vérifications et sécurisation</td><td>acheter véhicule Pologne</td><td>Guide</td></tr>
+  <tr><td>10</td><td>Salon professionnel en Pologne : préparer ses rendez-vous B2B</td><td>salon professionnel Pologne</td><td>Guide</td></tr>
+</table>
+<h3>FAQ à ajouter par page</h3>
+<ul>
+  <li><strong>Recherche partenaires :</strong> coût ? couverture géographique ? vérification fiabilité ?</li>
+  <li><strong>Visites usines :</strong> durée d'une visite ? interventions hors Pologne ? rapport après visite ?</li>
+  <li><strong>Transport :</strong> disponibilité en urgence ? interventions nuit/week-end ? zones couvertes ?</li>
+  <li><strong>Transactions :</strong> types de biens ? sécurisation du paiement ? accompagnement transport ?</li>
+  <li><strong>Salons :</strong> réservation à l'avance ? langues ? suivi après le salon ?</li>
+</ul>
+
+<!-- ============ PLAN ============ -->
+<h2>9. Plan d'action 30 jours</h2>
+<div class="grid2">
+  <div class="card"><h3>Semaine 1 — Bloquants</h3><ul>
+    <li>Données légales (SIRET, adresse, hébergeur, date) → rebuild.</li>
+    <li>Forcer HTTPS + HSTS.</li>
+    <li>En-têtes de sécurité (.htaccess).</li>
+    <li>301 de l'ancienne page de confidentialité.</li>
+  </ul></div>
+  <div class="card"><h3>Semaine 2 — International &amp; schema</h3><ul>
+    <li>Hreflang réciproque côté robertstepa.pl.</li>
+    <li>FAQPage + Person schema sur les pages clés.</li>
+    <li>Auteur « Robert Stepa » + bio.</li>
+  </ul></div>
+  <div class="card"><h3>Semaine 3 — Contenu &amp; visuels</h3><ul>
+    <li>Remplacer les photos placeholder (5 pages services).</li>
+    <li>Enrichir les 2 métas courtes.</li>
+    <li>Rédiger les articles 1, 2, 5.</li>
+  </ul></div>
+  <div class="card"><h3>Semaine 4 — Blog &amp; suivi</h3><ul>
+    <li>Publier les articles 3, 6, 9 + maillage vers les services.</li>
+    <li>Vérifier l'indexation dans Search Console (Site Kit).</li>
+    <li>Soumettre le sitemap, relancer un scan de contrôle.</li>
+  </ul></div>
+</div>
+
+<!-- ============ ANNEXE ============ -->
+<h2>10. Annexe — données brutes</h2>
+
+<h3>État on-page (vérifié en ligne, v1.7.6)</h3>
+<table>
+  <tr><th>Page</th><th>Title (car.)</th><th>Méta (car.)</th><th>Canon.</th><th>Hreflang</th><th>Schema</th></tr>
+  <tr><td>/</td><td>Interprète &amp; accompagnateur d'affaires franco-polonais (61)</td><td>165 <span class="warn">⚠</span></td><td>✅</td><td>fr/pl/x-default</td><td>ProfessionalService, WebSite</td></tr>
+  <tr><td>/salons-professionnels/</td><td>Interprète b2b franco-polonais… (62)</td><td>131 ✅</td><td>✅</td><td>fr/pl/x-default</td><td>Service, BreadcrumbList</td></tr>
+  <tr><td>/visites-usines/</td><td>Audit et visite d'usine en Pologne avec un interprète (56) ✅</td><td>111 <span class="warn">🟡</span></td><td>✅</td><td>fr/pl/x-default</td><td>Service, BreadcrumbList</td></tr>
+  <tr><td>/recherche-partenaires/</td><td>Interprète sourcing et recherche de fournisseurs en Pologne (60) ✅</td><td>136 ✅</td><td>✅</td><td>fr/pl/x-default</td><td>Service, BreadcrumbList</td></tr>
+  <tr><td>/transport-logistique/</td><td>Interprète transport et logistique franco-polonais (51)</td><td>108 <span class="warn">🟡</span></td><td>✅</td><td>fr/pl/x-default</td><td>Service, BreadcrumbList</td></tr>
+  <tr><td>/transactions-franco-polonaises/</td><td>Sécuriser vos transactions franco-polonaises en Pologne (56) ✅</td><td>118 ✅</td><td>✅</td><td>fr/pl/x-default</td><td>Service, BreadcrumbList</td></tr>
+  <tr><td>/mentions-legales/</td><td>Mentions légales | Robert Stepa… (61)</td><td>156 ✅</td><td>✅</td><td>fr/pl/x-default</td><td>WebPage, BreadcrumbList ✅</td></tr>
+  <tr><td>/politique-confidentialite/</td><td>Politique de confidentialité | Robert Stepa (44)</td><td>151 ✅</td><td>✅</td><td>fr/pl/x-default</td><td>WebPage, BreadcrumbList ✅</td></tr>
+</table>
+
+<h3>robots.txt</h3>
+<pre>User-agent: *
+Disallow:
+Sitemap: https://robertstepa.fr/sitemap_index.xml</pre>
+<p class="sub">Propre. Rien d'important bloqué.</p>
+
+<h3>Sitemap (page-sitemap.xml) — 8 URLs</h3>
+<pre>/  ·  /salons-professionnels/  ·  /visites-usines/  ·  /recherche-partenaires/
+/transport-logistique/  ·  /transactions-franco-polonaises/
+/mentions-legales/  ·  /politique-confidentialite/
+(la page dupliquée /politique-de-confidentialite/ a été retirée ✅)</pre>
+
+<h3>Tests de redirection</h3>
+<pre>http://robertstepa.fr/        -> 200  ⚠ (pas de forçage HTTPS)
+http://www.robertstepa.fr/    -> 301 -> http://robertstepa.fr/  ⚠ (reste HTTP)
+https://www.robertstepa.fr/   -> 301 -> https://robertstepa.fr/  ✅
+https://robertstepa.fr/xxx    -> 301 -> .../xxx/  ✅ (trailing slash)
+/politique-de-confidentialite/ -> 404 (supprimée ; préférer 301)</pre>
+
+<h3>En-têtes HTTP (accueil, cache MISS)</h3>
+<pre>HTTP/1.1 200 OK
+Vary: User-Agent, Accept-Encoding
+Cache-Control: public, max-age=0, no-cache, must-revalidate
+Content-Encoding: gzip ✅
+X-Cache-Status: HIT/MISS (LWS Optimize)
+X-Anubis-* : couche anti-bot active (Googlebot/Bingbot passent)
+ABSENTS : Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options,
+          Referrer-Policy, Content-Security-Policy, Permissions-Policy</pre>
+
+<h3>Performance (curl)</h3>
+<div class="kpi">
+  <div><div class="v">0,42 s</div><div class="sub">TTFB accueil</div></div>
+  <div><div class="v">0,31 s</div><div class="sub">TTFB transport</div></div>
+  <div><div class="v">~38-61 KB</div><div class="sub">poids pages (&lt; 100 KB ✅)</div></div>
+  <div><div class="v">gzip</div><div class="sub">compression ✅</div></div>
+</div>
+
+<h3>Images / Maillage / Analytics</h3>
+<ul>
+  <li><strong>Images :</strong> accueil 56/56 avec <code>alt</code> ; pages services 1 image réelle/page (reste en placeholders) ; pages légales 0.</li>
+  <li><strong>Maillage in-text (live) :</strong> recherche→visites ; visites→recherche + transactions ; salons→recherche + visites ; transport→recherche ; transactions→visites + transport.</li>
+  <li><strong>Analytics :</strong> GA4 via Google Site Kit, <code>gtag()</code> présent. Search Console vérifiée via le compte Google (pas de balise meta nécessaire).</li>
+  <li><strong>Crawlers :</strong> Googlebot &amp; Bingbot → HTTP 200 + contenu (non bloqués par Anubis).</li>
+</ul>
+
+<footer>
+  Audit réalisé le 23 juin 2026 · robertstepa.fr (thème v1.7.6) · Les éléments restants relèvent de données client (légal), de configuration hébergeur (HTTPS/HSTS/en-têtes) et du thème PL (hreflang réciproque). Version Markdown du matin conservée : <code>audit-seo-robertstepa.fr.md</code>.
+</footer>
+
+</div>
+</body>
+</html>

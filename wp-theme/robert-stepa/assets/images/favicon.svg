@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="bar"><rect x="18" y="71" width="64" height="11" rx="5.5"/></clipPath>
+  </defs>
+  <!-- Fond navy arrondi (couleur primaire du site) -->
+  <rect width="100" height="100" rx="22" fill="#122E52"/>
+  <!-- Monogramme RS -->
+  <text x="50" y="42" text-anchor="middle" dominant-baseline="central"
+        font-family="Arial, Helvetica, sans-serif" font-weight="800"
+        font-size="46" fill="#FFFFFF" letter-spacing="-2">RS</text>
+  <!-- Soulignement franco-polonais : tricolore FR à gauche, bicolore PL à droite -->
+  <g clip-path="url(#bar)">
+    <rect x="18"    y="71" width="10.67" height="11" fill="#1D4E92"/>
+    <rect x="28.67" y="71" width="10.67" height="11" fill="#FFFFFF"/>
+    <rect x="39.33" y="71" width="10.67" height="11" fill="#DC143C"/>
+    <rect x="50"    y="71" width="32"    height="5.5" fill="#FFFFFF"/>
+    <rect x="50"    y="76.5" width="32"  height="5.5" fill="#DC143C"/>
+  </g>
+</svg>
